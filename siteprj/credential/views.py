@@ -36,7 +36,7 @@ def Login(req):
             return redirect('/')
         else:
             messages.info(req,"invalid user")
-            return redirect('lodin')
+            return redirect('login')
     return render(req,'login.html')
 
 def Logout(req):
