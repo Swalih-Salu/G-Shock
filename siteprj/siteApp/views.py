@@ -1,4 +1,5 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect,get_object_or_404
+from django.contrib.auth.decorators import login_required
 from .models import Sitedetails
 from .form import SiteForm
 # Create your views here.
@@ -8,10 +9,11 @@ def Home(req):
 
 
 def details(req,new1_id):
-    data=Sitedetails.objects.get(id=new1_id)
+    data=get_object_or_404(Sitedetails,id=new1_id)
     return render(req,"details.html",{'data':data})
 
 
+@login_required(login_url='login')
 def Regnew(req):
     if req.method=='POST':
         name=req.POST.get('name')
@@ -25,15 +27,17 @@ def Regnew(req):
         return redirect("/")
     return render (req,'regnew.html')
 
+@login_required(login_url='login')
 def delete(req,new2_id):
     if req.method=='POST':
-        data=Sitedetails.objects.get(id=new2_id)
+        data=get_object_or_404(Sitedetails,id=new2_id)
         data.delete()
         return redirect("/")
     return render(req,'delete.html')
 
+@login_required(login_url='login')
 def update(req,new3_id):
-    upd=Sitedetails.objects.get(id=new3_id)
+    upd=get_object_or_404(Sitedetails,id=new3_id)
     form=SiteForm(req.POST or None,req.FILES,instance=upd)
     if form.is_valid():
         form.save()
