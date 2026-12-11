@@ -18,11 +18,11 @@
                 <a class="nav-link "  href="#"><button class="btn btn-outline-dark text-primary" type="submit">{{user.username}}</button></a>
               </li>
               <li class="nav-item">
-                <a class="nav-link " href="credential/logout/"><button class="btn btn-outline-dark" type="submit">Logout</button></a>
+                <a class="nav-link " href="{% url 'logout' %}"><button class="btn btn-outline-dark" type="submit">Logout</button></a>
               </li>
               {% else %}
                     <li class="nav-item">
-                      <a class="nav-link active " href="credential/login/"><button class="btn btn-outline-dark" type="submit">Login</button></a>
+                      <a class="nav-link active " href="{% url 'login' %}"><button class="btn btn-outline-dark" type="submit">Login</button></a>
                     </li>
               {% endif %}
             </ul> 
@@ -43,7 +43,7 @@
                     <a class="nav-link text-white" href="#">Electronic Musical Instruments</a>
                   </li>
                   <li class="nav-item ">
-                    <a class="nav-link  text-white" href="credential/register/" role="button" >
+                    <a class="nav-link  text-white" href="{% url 'register' %}" role="button" >
                       Register
                     </a>
                   </li>
@@ -90,7 +90,7 @@
     </div>
 
     <div class="container-fluid last">
-      <img src="{%static "/images/gshocklast.png " %}" class="ms-5" alt="">
+      <img src="{% static "images/gshocklast.png" %}" class="ms-5" alt="">
       <div class="row lastr1 ms-5">
         <div class="col-lg-1">Privacy Policy</div>
         <div class="col-lg-1">Labour Compliance</div>
