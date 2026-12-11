@@ -79,7 +79,7 @@
       {% for i in Sitedetails %}
       <div class="col-lg mt-2">
         <div class="card " style="width: 18rem;">
-          <a href="details/{{i.id}}"><img src="{{i.image.url}}" class="card-img-top" alt="..."></a>
+          <a href="{% url 'site:details' i.id %}"><img src="{{i.image.url}}" class="card-img-top" alt="..."></a>
           <div class="card-body ">
             <h3 class="card-text">{{i.name}}.</h3>
             <p class="card-text">${{i.price}}</p>
